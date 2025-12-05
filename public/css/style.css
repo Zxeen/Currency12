@@ -1,0 +1,325 @@
+/* ============================================================
+   FLOWPAY - Complete Modernized UI Stylesheet
+   ============================================================ */
+
+/* ---------- ROOT VARIABLES ---------- */
+:root {
+    --primary-color: #0066FF;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --background-color: #f3f6fb;
+    --card-background: #ffffff;
+    --text-color: #333;
+    --light-text: #6c757d;
+    --shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+    --border-radius: 20px;
+}
+
+/* ---------- GENERAL RESET ---------- */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-color);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+    font-weight: 600;
+}
+
+/* ---------- APP CONTAINER ---------- */
+#app-container {
+    padding: 50px 60px;
+    max-width: 1000px;
+    border-radius: var(--border-radius);
+    background: #ffffff;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ---------- HEADER (LOGOUT BUTTON) ---------- */
+.topbar {
+    display: flex;
+    justify-content: center; /* center the brand horizontally */
+    align-items: center;
+    text-align: center;      /* fallback for older layout */
+    margin-bottom: 20px;
+}
+
+#logout-btn {
+    background: var(--primary-color);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+}
+
+/* ---------- AUTH VIEW ---------- */
+#auth-view {
+    width: 100%;
+    max-width: 680px;
+    text-align: center;
+}
+
+.hero-title,
+header h1 {
+    color: var(--primary-color) !important; /* ensure blue */
+    text-align: center;
+    margin: 0;
+    font-weight: 800;
+    font-size: 48px; 
+}
+
+.auth-heading {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+#auth-form {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+input, button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 14px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+input {
+    border: 1px solid #c9d2da;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: .3s;
+}
+
+button:hover {
+    background-color: #0056d3;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* ---------- MESSAGES ---------- */
+.message {
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 12px;
+    font-weight: 500;
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
+
+/* Dashboard outer card */
+.dashboard-card {
+    background: transparent; /* remove outer white block so it won't stack */
+    padding: 18px 0;         /* reduce vertical padding */
+    border-radius: 0;
+    box-shadow: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    border: none;
+    position: relative;
+    z-index: 0;
+}
+
+.dashboard-header h2,
+#dashboard-view > h2 {
+    font-size: 32px;       /* increase size */
+    line-height: 1.1;
+    margin: 0 0 10px 0;
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+.dashboard-inner {
+    background: var(--card-background);
+    padding: 36px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+    border: 1px solid #eef1f6;
+    margin: 0 auto;
+    max-width: 920px;
+    position: relative;
+    z-index: 1;
+}
+
+.dashboard-subtitle {
+    font-size: 16px;
+    color: var(--light-text);
+    margin-bottom: 25px;
+}
+
+/* ---------- Balance Card ---------- */
+.balance-card {
+    margin: 20px auto;
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    position: relative;
+    z-index: 2;
+
+    /* square border around the whole card */
+    background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+    border: 2px solid rgba(0, 0, 0, 0.12); /* darker thin black-ish border */
+}
+
+/* subtle separator under the label */
+.balance-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.balance-card h3 {
+    font-size: 15px;
+    color: #7a869a;
+    margin: 0;
+}
+
+#current-balance {
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-top: 8px;
+}
+
+/* ---------- Action Buttons (grid) ---------- */
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+    max-width: 760px;
+    margin: 20px auto 30px;
+}
+
+.action-buttons button {
+    height: 60px;
+    border-radius: 14px;
+    font-size: 15px;
+}
+.topbar {
+    z-index: 3;
+    position: relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ---------- Transaction History Card ---------- */
+#history-list-container {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 30px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    border: 1px solid #eef2f7;
+}
+
+#transaction-history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.list-group-item {
+    background: #fdfdfd;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* Debit & Credit Colors */
+.text-danger {
+    color: var(--danger-color) !important;
+    font-weight: 600;
+}
+
+.text-success {
+    color: var(--success-color) !important;
+    font-weight: 600;
+}
+
+.text-muted {
+    color: var(--light-text) !important;
+}
+
+/* ---------- Layout Helpers ---------- */
+.d-flex { display: flex; }
+.justify-content-between { justify-content: space-between; }
+.align-items-center { align-items: center; }
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: var(--card-background);
+    margin: 5% auto;
+    padding: 25px;
+    border: none;
+    width: 80%;
+    max-width: 400px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.close-btn {
+    color: #999;
+    float: right;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.close-btn:hover {
+    color: var(--text-color);
+}
